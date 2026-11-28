@@ -1,55 +1,45 @@
-/* ===========================
-   NIKHIL KUMAWAT — PORTFOLIO
-   script.js
-   =========================== */
-
 document.addEventListener("DOMContentLoaded", () => {
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector(".nav-links");
 
-  // ── Smooth scroll for anchor links ───────────────
-  document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener('click', e => {
-      const target = document.querySelector(link.getAttribute('href'));
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
+  if (toggle && nav) {
+    toggle.addEventListener("click", () => {
+      const isOpen = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!isOpen));
+      toggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+      nav.classList.toggle("open", !isOpen);
     });
-  });
 
-  // ── Scroll-triggered fade-in ──────────────────────
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0)';
-        observer.unobserve(entry.target);
-      }
+    nav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Open navigation");
+      });
     });
-  }, { threshold: 0.08 });
+  }
 
-  const animTargets = [
-    '.project-card',
-    '.exp-item',
-    '.cert-item',
-    '.achievement-card',
-    '.edu-card',
-    '.skill-chip',
-    '.contact-link',
-  ];
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
 
-  document.querySelectorAll(animTargets.join(',')).forEach((el, i) => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(20px)';
-    el.style.transition = `opacity 0.5s ease ${(i % 6) * 60}ms, transform 0.5s ease ${(i % 6) * 60}ms`;
-    observer.observe(el);
-  });
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const targets = document.querySelectorAll(
+    ".interest-card, .project-card, .timeline-item, .credential-grid > div, .education-card, .tool-group, .notebook-prompts article"
+  );
 
-  // ── Nav shadow on scroll ──────────────────────────
-  const nav = document.querySelector('nav');
-  window.addEventListener('scroll', () => {
-    nav.style.boxShadow = window.scrollY > 20
-      ? '0 4px 30px rgba(0,0,0,0.4)'
-      : 'none';
-  });
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
 
+    targets.forEach(target => {
+      target.classList.add("reveal");
+      observer.observe(target);
+    });
+  }
 });
