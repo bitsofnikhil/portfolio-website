@@ -2,20 +2,6 @@
 
 A responsive, research- and learning-oriented student portfolio built with plain HTML, CSS and JavaScript. It is a static website: no package installation, build command, or backend is required.
 
-## Files
-
-- `index.html` — page content and sections
-- `styles.css` — responsive layout, typography, colours and visual components
-- `script.js` — mobile navigation, current year and scroll reveals
-- `.nojekyll` — prevents GitHub Pages from applying Jekyll processing
-
-## Run locally
-
-1. Extract this ZIP.
-2. Open the extracted `index.html` file in Chrome or Edge.
-3. To edit the content, open `index.html` in VS Code or another code editor.
-
-## Confirmed profile details used
 
 - Name: Nikhil Kumawat
 - Email: nikhil.jjn2006@gmail.com
@@ -25,12 +11,8 @@ A responsive, research- and learning-oriented student portfolio built with plain
 - CGPA: 9.36
 - Status: Currently pursuing
 - Location: Haridwar, Uttarakhand
-- MERN: Completed
-- Phone: intentionally omitted
 
-The previous portfolio also contained projects, internships, courses and achievements. Those have been retained in concise form, but should be checked against your certificates and actual project work before using the site as a formal CV. No publication, paper, or completed research output is claimed. The research section describes areas of interest.
 
-## Update the portfolio on GitHub
 
 ### Option A — replace files using the GitHub website
 
